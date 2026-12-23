@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ratan Tata — Entrepreneur Portfolio</title>
+    <meta
+      name="description"
+      content="Clean dark-mode entrepreneur portfolio and strategic case studies built with vanilla HTML, CSS, and JavaScript, structured around a reusable profile schema."
+    />
+
+    <!-- Editorial Google Fonts with graceful offline system fallbacks -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Top Navigation Bar (3-zone editorial contract) -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-wordmark" id="brand-name">Ratan Tata</a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#overview" class="nav-link">Overview</a>
+          <a href="#case-studies" class="nav-link">Case Studies</a>
+          <a href="#chronicle" class="nav-link">Chronicle</a>
+          <a href="#philanthropy" class="nav-link">Impact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#contact" class="btn btn-primary btn-sm header-cta">Contact</a>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+          >
+            <span class="menu-line"></span>
+            <span class="menu-line"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+        <a href="#overview">Overview</a>
+        <a href="#case-studies">Case Studies</a>
+        <a href="#chronicle">Chronicle</a>
+        <a href="#philanthropy">Impact</a>
+        <a href="#contact" class="btn btn-primary">Contact</a>
+      </nav>
+
+      <!-- Scroll Reading Progress Hairline -->
+      <div class="scroll-progress-track" aria-hidden="true">
+        <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Section -->
+      <section class="section hero-section">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div>
+                <p class="meta-line hero-anim" style="animation-delay: 60ms" id="hero-meta"></p>
+                <h1 class="hero-title hero-anim" style="animation-delay: 140ms" id="hero-headline"></h1>
+                <p class="hero-summary hero-anim" style="animation-delay: 240ms" id="hero-summary"></p>
+              </div>
+              <div class="hero-ctas hero-anim" style="animation-delay: 340ms">
+                <a href="#case-studies" class="btn btn-primary" id="hero-primary-cta">
+                  Explore Case Studies
+                  <span aria-hidden="true">&searr;</span>
+                </a>
+                <a href="#chronicle" class="text-link" id="hero-secondary-cta">
+                  Read Chronicle
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-media">
+              <figure class="portrait-frame hero-portrait-anim" id="hero-portrait-frame">
+                <img id="hero-portrait" src="" alt="" />
+                <div class="portrait-scrim" aria-hidden="true"></div>
+                <figcaption class="portrait-caption">
+                  <div>
+                    <p class="caption-name" id="hero-caption-name"></p>
+                    <p class="caption-sub" id="hero-caption-sub"></p>
+                  </div>
+                  <span class="caption-tenure mono" id="hero-caption-tenure"></span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Full-width Impact Metrics Strip -->
+          <div class="metrics-strip" id="metrics-grid"></div>
+        </div>
+      </section>
+
+      <!-- Biography & Operating Principles -->
+      <section id="overview" class="section section-alt section-bordered">
+        <div class="container">
+          <div class="overview-grid">
+            <div class="overview-bio reveal">
+              <p class="kicker">Executive Profile</p>
+              <h2 class="section-title">Biography &amp; Stewardship</h2>
+              <div class="bio-paragraphs" id="bio-paragraphs"></div>
+            </div>
+
+            <div class="overview-pillars">
+              <div class="reveal" data-delay="80">
+                <p class="kicker-muted">Leadership Framework</p>
+                <h3 class="subsection-title">Guiding Principles</h3>
+              </div>
+              <div class="pillars-grid" id="pillars-grid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filterable Strategic Case Studies -->
+      <section id="case-studies" class="section">
+        <div class="container">
+          <div class="cases-header">
+            <div>
+              <p class="kicker">Selected Mandates</p>
+              <h2 class="section-title-lg">Strategic Case Studies</h2>
+              <p class="section-desc">
+                Curated acquisitions, clean-sheet engineering programs, and venture mandates examined through context, strategy, and measured outcomes.
+              </p>
+            </div>
+            <div
+              class="filter-tabs"
+              id="case-filters"
+              role="tablist"
+              aria-label="Filter case studies by domain"
+            ></div>
+          </div>
+
+          <div id="featured-case-slot"></div>
+          <div class="cases-grid" id="cases-grid"></div>
+        </div>
+      </section>
+
+      <!-- Career Chronicle, Honors & Leadership Quotes -->
+      <section id="chronicle" class="section section-alt section-bordered">
+        <div class="container">
+          <div class="chronicle-grid">
+            <div class="chronicle-intro reveal">
+              <p class="kicker">Career Chronicle</p>
+              <h2 class="section-title">Decades of Execution</h2>
+              <p class="section-desc">
+                Key leadership chapters arranged chronologically—structured to accommodate any founder, executive, or investor career path.
+              </p>
+            </div>
+            <div class="timeline-list" id="timeline-list"></div>
+          </div>
+
+          <div class="honors-quotes-grid">
+            <div class="reveal">
+              <p class="kicker-muted">Selected Recognitions</p>
+              <h3 class="subsection-title">Honors &amp; Distinctions</h3>
+              <div class="honors-list" id="honors-list"></div>
+            </div>
+
+            <div class="reveal" data-delay="100">
+              <div class="quote-card" id="quote-card">
+                <div>
+                  <p class="kicker">On Leadership &amp; Judgment</p>
+                  <blockquote class="quote-block" id="quote-block">
+                    <p class="quote-text" id="quote-text"></p>
+                    <footer class="quote-context" id="quote-context"></footer>
+                  </blockquote>
+                </div>
+                <div class="quote-controls" id="quote-controls">
+                  <span class="mono muted-xs" id="quote-counter">01 / 03</span>
+                  <div class="quote-buttons">
+                    <button type="button" class="link-btn" id="quote-prev">Previous</button>
+                    <button type="button" class="link-btn link-btn-accent" id="quote-next">
+                      Next Quote
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Philanthropy & Social Impact -->
+      <section id="philanthropy" class="section">
+        <div class="container">
+          <div class="reveal impact-intro">
+            <p class="kicker">Social Impact</p>
+            <h2 class="section-title-lg" id="impact-title"></h2>
+            <p class="section-desc" id="impact-intro"></p>
+          </div>
+          <div class="impact-grid" id="impact-grid"></div>
+        </div>
+      </section>
+
+      <!-- Official Offices & Contact Form -->
+      <section id="contact" class="section section-alt section-top-bordered">
+        <div class="container">
+          <div class="contact-grid">
+            <div class="contact-info reveal">
+              <p class="kicker">Contact</p>
+              <h2 class="section-title" id="contact-title"></h2>
+              <p class="section-desc" id="contact-intro"></p>
+
+              <dl class="contact-details" id="contact-details"></dl>
+
+              <div class="saved-notes-wrapper" id="saved-notes-wrapper" hidden>
+                <button type="button" class="link-btn link-btn-accent" id="toggle-notes-btn">
+                  View Sent Notes
+                </button>
+                <div class="saved-notes-list" id="saved-notes-list" hidden></div>
+                <button type="button" class="link-btn muted-btn" id="clear-notes-btn" hidden>
+                  Clear saved notes
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-form-wrap reveal" data-delay="90">
+              <div class="form-card">
+                <form id="contact-form" novalidate>
+                  <div class="form-row-2">
+                    <div class="field">
+                      <label for="contact-name">Full Name</label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        placeholder="e.g. Priya Nair"
+                        required
+                      />
+                    </div>
+                    <div class="field">
+                      <label for="contact-email">Email Address</label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        placeholder="name@organization.com"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div class="form-row-2">
+                    <div class="field">
+                      <label for="contact-org">Organization</label>
+                      <input
+                        id="contact-org"
+                        type="text"
+                        placeholder="Company or Institution"
+                      />
+                    </div>
+                    <div class="field">
+                      <label for="contact-category">Inquiry Subject</label>
+                      <select id="contact-category"></select>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="contact-message">Message</label>
+                    <textarea
+                      id="contact-message"
+                      rows="5"
+                      placeholder="Outline the context, proposal, or research inquiry."
+                      required
+                    ></textarea>
+                  </div>
+
+                  <p class="form-error" id="form-error" role="alert" hidden></p>
+
+                  <div class="form-footer">
+                    <p class="muted-xs">Notes are saved locally in this browser.</p>
+                    <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+                  </div>
+                </form>
+
+                <div class="form-success" id="form-success" hidden>
+                  <div class="success-icon" aria-hidden="true">&#10003;</div>
+                  <h3 class="subsection-title">Correspondence Recorded</h3>
+                  <p class="section-desc" id="form-success-text"></p>
+                  <button type="button" class="btn btn-outline" id="send-another-btn">
+                    Send Another Note
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="footer-brand" id="footer-name"></p>
+          <p class="footer-meta" id="footer-meta"></p>
+        </div>
+        <div class="footer-links">
+          <a href="#overview">Overview</a>
+          <a href="#case-studies">Case Studies</a>
+          <a href="#chronicle">Chronicle</a>
+          <a href="#contact">Contact</a>
+          <button type="button" class="link-btn link-btn-accent" id="open-schema-btn">
+            Adapt Profile Schema
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Case Study Detail Modal -->
+    <div
+      class="modal-backdrop"
+      id="case-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="case-modal-title"
+      hidden
+    >
+      <div class="modal-panel">
+        <div class="modal-header">
+          <span class="meta-line mono" id="case-modal-meta"></span>
+          <button
+            type="button"
+            class="icon-btn"
+            id="case-modal-close"
+            aria-label="Close case study"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="modal-body" id="case-modal-body"></div>
+        <div class="modal-footer">
+          <button type="button" class="link-btn" id="case-modal-prev"></button>
+          <button type="button" class="link-btn link-btn-accent" id="case-modal-next"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reusable Entrepreneur Profile Schema Modal -->
+    <div
+      class="modal-backdrop"
+      id="schema-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="schema-modal-title"
+      hidden
+    >
+      <div class="modal-panel">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title-sm" id="schema-modal-title">
+              Reusable Entrepreneur Profile Schema
+            </h2>
+            <p class="muted-xs">
+              Edit or replace this JSON to switch the portfolio to any other entrepreneur.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="icon-btn"
+            id="schema-modal-close"
+            aria-label="Close schema editor"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="schema-toolbar">
+          <span class="muted-xs">
+            identity · metrics · pillars · caseStudies · timeline · philanthropy · honors · quotes · contact
+          </span>
+          <div class="schema-toolbar-actions">
+            <button type="button" class="link-btn link-btn-accent" id="schema-load-starter">
+              Load Starter Example
+            </button>
+            <button type="button" class="link-btn" id="schema-copy-btn">Copy JSON</button>
+            <button type="button" class="link-btn" id="schema-export-btn">Export JSON</button>
+          </div>
+        </div>
+        <div class="schema-body">
+          <label for="schema-textarea" class="sr-only">Entrepreneur Profile JSON</label>
+          <textarea id="schema-textarea" spellcheck="false"></textarea>
+          <p class="form-error" id="schema-error" role="alert" hidden></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="link-btn" id="schema-reset-btn" hidden>
+            Restore Ratan Tata Profile
+          </button>
+          <div class="schema-footer-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="schema-cancel-btn">
+              Cancel
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="schema-apply-btn">
+              Apply Profile
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Data (edit data.js to plug in any other entrepreneur) -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
