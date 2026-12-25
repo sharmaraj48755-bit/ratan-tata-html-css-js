@@ -1,7 +1,7 @@
 Ratan Tata — Entrepreneur Portfolio (Pure HTML, CSS & JavaScript)
 =================================================================
 
-NO npm install, NO Node.js, NO terminal, NO build step required!
+
 
 HOW TO OPEN:
 1. Extract/unzip this folder.
